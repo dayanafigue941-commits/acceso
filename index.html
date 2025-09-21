@@ -1,0 +1,97 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Restringido</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding-top: 20%;
+      overflow: hidden;
+    }
+    .glitch {
+      font-size: 2em;
+      position: relative;
+      animation: flicker 1.5s infinite;
+    }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        opacity: 0;
+      }
+    }
+    .matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      color: #00ff00;
+      overflow: hidden;
+      z-index: -1;
+    }
+    a {
+      color: #00ff00;
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid #00ff00;
+      padding: 10px 20px;
+      display: inline-block;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+    a:hover {
+      background: #00ff00;
+      color: black;
+    }
+  </style>
+  <script>
+    // Redirección automática después de 6 segundos
+    setTimeout(() => {
+      window.location.href = "https://www.roblox.com/share?code=882e7ec65b21984ca869e2ad28bc6ffb&type=Server";
+    }, 6000);
+  </script>
+</head>
+<body>
+  <div class="matrix"></div>
+  <h1 class="glitch">ACCESO RESTRINGIDO...</h1>
+  <p>Para continuar, pide la <strong>KEY</strong> del script aquí:</p>
+  <a href="https://www.roblox.com/share?code=882e7ec65b21984ca869e2ad28bc6ffb&type=Server">
+    PEDIR KEY
+  </a>
+  <p>Redirigiendo automáticamente en 6 segundos...</p>
+
+  <script>
+    // Efecto Matrix
+    const canvas = document.createElement("canvas");
+    document.querySelector(".matrix").appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = Array(256).join("1").split("");
+    function draw() {
+      ctx.fillStyle = "rgba(0,0,0,0.05)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = "#0F0";
+      letters.map((y_pos, index) => {
+        const text = String.fromCharCode(3e4+Math.random()*33);
+        const x_pos = index * 10;
+        ctx.fillText(text, x_pos, y_pos);
+        letters[index] = y_pos > 758 + Math.random()*1e4 ? 0 : y_pos + 10;
+      });
+    }
+    setInterval(draw, 50);
+  </script>
+</body>
+</html>
